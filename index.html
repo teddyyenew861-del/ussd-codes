@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>USSD Codes Directory</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a7d3b">
   <style>
     * { box-sizing: border-box; }
     body { font-family: system-ui, sans-serif; margin: 0; background: #0d1117; color: #e6edf3; }
@@ -68,5 +70,6 @@
       empty.style.display = shown ? "none" : "block";
     });
   </script>
+<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js"); }</script>
 </body>
 </html>

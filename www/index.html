@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>USSD Codes Directory</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a7d3b">
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; background: #0d1117; color: #e6edf3; }
+    header { background: linear-gradient(135deg, #0a7d3b, #0d3b66); padding: 32px 16px; text-align: center; }
+    header h1 { margin: 0; font-size: 1.6rem; }
+    header p { margin: 8px 0 0; opacity: 0.8; }
+    main { padding: 16px; max-width: 600px; margin: auto; }
+    #search {
+      width: 100%; padding: 14px; font-size: 1rem;
+      background: #161b22; color: #e6edf3;
+      border: 1px solid #30363d; border-radius: 12px; outline: none;
+    }
+    #search:focus { border-color: #3fb950; }
+    h2 { color: #3fb950; border-left: 4px solid #3fb950; padding-left: 10px; margin-top: 28px; }
+    .card {
+      background: #161b22; border: 1px solid #30363d;
+      padding: 14px; margin: 10px 0; border-radius: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .code { font-weight: bold; color: #58a6ff; background: #0d1117; padding: 6px 10px; border-radius: 8px; }
+    #empty { display: none; text-align: center; opacity: 0.6; margin-top: 24px; }
+    footer { text-align: center; padding: 20px; font-size: 0.8rem; opacity: 0.6; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>USSD Codes Directory</h1>
+    <p>All bank and telecom codes in one place</p>
+  </header>
+  <main>
+    <input id="search" type="search" placeholder="Search... (e.g. balance)">
+
+    <section class="group">
+      <h2>Ethio Telecom</h2>
+      <div class="card">Check balance <span class="code">*804#</span></div>
+    </section>
+
+    <p id="empty">No results found.</p>
+  </main>
+  <footer>Always verify codes with the official source.</footer>
+
+  <script>
+    const search = document.getElementById("search");
+    const empty = document.getElementById("empty");
+
+    search.addEventListener("input", function () {
+      const q = search.value.toLowerCase().trim();
+      let shown = 0;
+
+      document.querySelectorAll(".group").forEach(function (group) {
+        let groupShown = 0;
+        group.querySelectorAll(".card").forEach(function (card) {
+          const match = card.textContent.toLowerCase().includes(q) ||
+                        group.querySelector("h2").textContent.toLowerCase().includes(q);
+          card.style.display = match ? "flex" : "none";
+          if (match) groupShown++;
+        });
+        group.style.display = groupShown ? "block" : "none";
+        shown += groupShown;
+      });
+
+      empty.style.display = shown ? "none" : "block";
+    });
+  </script>
+<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js"); }</script>
+</body>
+</html>

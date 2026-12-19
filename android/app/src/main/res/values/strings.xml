@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ETHIO USSD CODES</string>
+    <string name="title_activity_main">ETHIO USSD CODES</string>
+    <string name="package_name">com.ethio.ussdcodes</string>
+    <string name="custom_url_scheme">com.ethio.ussdcodes</string>
+</resources>

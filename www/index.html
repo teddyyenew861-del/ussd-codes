@@ -1,75 +1,247 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>USSD Codes Directory</title>
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0a7d3b">
-  <style>
-    * { box-sizing: border-box; }
-    body { font-family: system-ui, sans-serif; margin: 0; background: #0d1117; color: #e6edf3; }
-    header { background: linear-gradient(135deg, #0a7d3b, #0d3b66); padding: 32px 16px; text-align: center; }
-    header h1 { margin: 0; font-size: 1.6rem; }
-    header p { margin: 8px 0 0; opacity: 0.8; }
-    main { padding: 16px; max-width: 600px; margin: auto; }
-    #search {
-      width: 100%; padding: 14px; font-size: 1rem;
-      background: #161b22; color: #e6edf3;
-      border: 1px solid #30363d; border-radius: 12px; outline: none;
-    }
-    #search:focus { border-color: #3fb950; }
-    h2 { color: #3fb950; border-left: 4px solid #3fb950; padding-left: 10px; margin-top: 28px; }
-    .card {
-      background: #161b22; border: 1px solid #30363d;
-      padding: 14px; margin: 10px 0; border-radius: 12px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .code { font-weight: bold; color: #58a6ff; background: #0d1117; padding: 6px 10px; border-radius: 8px; }
-    #empty { display: none; text-align: center; opacity: 0.6; margin-top: 24px; }
-    footer { text-align: center; padding: 20px; font-size: 0.8rem; opacity: 0.6; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a7d3b">
+<title>ETHIO USSD CODES</title>
+<link rel="manifest" href="manifest.json">
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #0d1117; color: #e6edf3;
+  font-family: system-ui, sans-serif;
+}
+header {
+  padding: 35px 16px; text-align: center;
+  background: linear-gradient(135deg,#087c43,#075078);
+}
+header h1 { margin: 0; font-size: 2rem; }
+header p { opacity: .85; margin-bottom: 0; }
+main { max-width: 650px; margin: auto; padding: 18px; }
+#search {
+  width: 100%; padding: 15px; border-radius: 12px;
+  border: 1px solid #30363d; background: #161b22;
+  color: white; font-size: 16px; outline: none;
+}
+#search:focus { border-color: #3fb950; }
+h2 {
+  color: #3fb950; border-left: 4px solid #3fb950;
+  padding-left: 12px; margin-top: 32px;
+}
+.card {
+  background: #161b22; border: 1px solid #30363d;
+  padding: 15px; margin: 12px 0; border-radius: 13px;
+}
+.card-top {
+  display: flex; justify-content: space-between;
+  align-items: center; gap: 10px;
+}
+.service { font-weight: 600; }
+.code {
+  color: #58a6ff; background: #0d1117;
+  padding: 8px 10px; border-radius: 8px;
+  font-weight: bold; white-space: nowrap;
+}
+.actions { display: flex; gap: 10px; margin-top: 14px; }
+.actions button, .actions a {
+  flex: 1; text-align: center; padding: 10px;
+  border-radius: 9px; border: 0;
+  font-size: 14px; font-weight: 600;
+  text-decoration: none; cursor: pointer;
+}
+.copy { background: #30363d; color: white; }
+.dial { background: #087c43; color: white; }
+.source {
+  display: inline-block; margin-top: 10px;
+  color: #8b949e; font-size: 12px;
+}
+#empty { display: none; text-align: center; padding: 25px; }
+.notice {
+  margin-top: 28px; padding: 15px;
+  background: #161b22; border-radius: 12px;
+  color: #aab3bd; font-size: 13px; line-height: 1.6;
+}
+footer { text-align: center; padding: 25px; color: #8b949e; font-size: 12px; }
+</style>
 </head>
 <body>
-  <header>
-    <h1>USSD Codes Directory</h1>
-    <p>All bank and telecom codes in one place</p>
-  </header>
-  <main>
-    <input id="search" type="search" placeholder="Search... (e.g. balance)">
+<header>
+  <h1>ETHIO USSD CODES</h1>
+  <p>Telecom and Banking Codes Directory</p>
+</header>
 
-    <section class="group">
-      <h2>Ethio Telecom</h2>
-      <div class="card">Check balance <span class="code">*804#</span></div>
-    </section>
+<main>
+  <input id="search" type="search"
+    placeholder="Search bank, telecom or service...">
 
-    <p id="empty">No results found.</p>
-  </main>
-  <footer>Always verify codes with the official source.</footer>
+  <div id="directory"></div>
+  <p id="empty">No results found.</p>
 
-  <script>
-    const search = document.getElementById("search");
-    const empty = document.getElementById("empty");
+  <div class="notice">
+    <strong>Security notice</strong><br>
+    Always verify codes with the official service provider.
+    Never share your banking PIN or password with anyone.
+    USSD services may have provider charges.
+  </div>
+</main>
 
-    search.addEventListener("input", function () {
-      const q = search.value.toLowerCase().trim();
-      let shown = 0;
+<footer>
+  ETHIO USSD CODES | Ethiopia 🇪🇹
+</footer>
 
-      document.querySelectorAll(".group").forEach(function (group) {
-        let groupShown = 0;
-        group.querySelectorAll(".card").forEach(function (card) {
-          const match = card.textContent.toLowerCase().includes(q) ||
-                        group.querySelector("h2").textContent.toLowerCase().includes(q);
-          card.style.display = match ? "flex" : "none";
-          if (match) groupShown++;
-        });
-        group.style.display = groupShown ? "block" : "none";
-        shown += groupShown;
+<script>
+const groups = [
+{
+ name: "Ethio Telecom",
+ source: "https://www.ethiotelecom.et/get-start/",
+ codes: [
+  ["Check balance","*804#"],
+  ["Airtime recharge","*805#"],
+  ["Airtime transfer","*806#"],
+  ["Call me back","*807#"],
+  ["Telecom service menu","*809#"],
+  ["Credit service","*810#"],
+  ["Self service","*994#"],
+  ["Buy packages - Ethio Gebeta","*999#"],
+  ["telebirr services","*127#"]
+ ]
+},
+{
+ name: "Safaricom Ethiopia",
+ source: "https://www.safaricom.et/",
+ codes: [
+  ["Main service menu","*777#"],
+  ["M-PESA services","*733#"],
+  ["Airtime recharge","*705#"]
+ ]
+},
+{
+ name: "Commercial Bank of Ethiopia",
+ source: "https://combanketh.et/",
+ codes: [
+  ["CBE Mobile Banking","*889#"],
+  ["CBE Birr","*847#"]
+ ]
+},
+{
+ name: "Bank of Abyssinia",
+ source: "https://www.bankofabyssinia.com/mobile-banking-in-ethiopia/",
+ codes: [
+  ["BoA Mobile Banking","*815#"]
+ ]
+},
+{
+ name: "Awash Bank",
+ source: "https://awashbank.com/faqs/",
+ codes: [
+  ["AwashBirr Mobile Banking","*901#"]
+ ]
+},
+{
+ name: "Dashen Bank",
+ source: "https://dashenbanksc.com/company-profile/",
+ codes: [
+  ["Dashen Mobile / Amole","*996#"]
+ ]
+},
+{
+ name: "Hibret Bank",
+ source: "https://www.hibretbank.com.et/e-banking/hibir-mobile-banking/",
+ codes: [
+  ["Hibir Mobile Banking","*811#"]
+ ]
+}
+];
+
+const directory = document.getElementById("directory");
+const search = document.getElementById("search");
+const empty = document.getElementById("empty");
+
+function render() {
+  const q = search.value.toLowerCase().trim();
+  directory.innerHTML = "";
+  let total = 0;
+
+  groups.forEach(group => {
+    const matches = group.codes.filter(item =>
+      (group.name + " " + item[0] + " " + item[1])
+      .toLowerCase().includes(q)
+    );
+
+    if (!matches.length) return;
+    total += matches.length;
+
+    const section = document.createElement("section");
+    const heading = document.createElement("h2");
+    heading.textContent = group.name;
+    section.appendChild(heading);
+
+    matches.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const top = document.createElement("div");
+      top.className = "card-top";
+
+      const service = document.createElement("span");
+      service.className = "service";
+      service.textContent = item[0];
+
+      const code = document.createElement("span");
+      code.className = "code";
+      code.textContent = item[1];
+
+      top.append(service, code);
+      card.appendChild(top);
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const copy = document.createElement("button");
+      copy.className = "copy";
+      copy.textContent = "Copy code";
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(item[1]);
+          copy.textContent = "Copied!";
+        } catch {
+          copy.textContent = "Copy unavailable";
+        }
+        setTimeout(() => copy.textContent = "Copy code", 1800);
       });
 
-      empty.style.display = shown ? "none" : "block";
+      const dial = document.createElement("a");
+      dial.className = "dial";
+      dial.textContent = "Open dialer";
+      dial.href = "tel:" + item[1].replace("#", "%23");
+
+      actions.append(copy, dial);
+      card.appendChild(actions);
+
+      const source = document.createElement("a");
+      source.className = "source";
+      source.href = group.source;
+      source.target = "_blank";
+      source.rel = "noopener";
+      source.textContent = "Official information";
+      card.appendChild(source);
+
+      section.appendChild(card);
     });
-  </script>
-<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js"); }</script>
+
+    directory.appendChild(section);
+  });
+
+  empty.style.display = total ? "none" : "block";
+}
+
+search.addEventListener("input", render);
+render();
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+</script>
 </body>
 </html>
